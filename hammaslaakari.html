@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hammaslääkäri Hammas Oy - Yksityinen hammashoito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                            <span class="text-white font-bold text-xl">🦷</span>
+                        </div>
+                        <span class="text-xl font-bold text-gray-800">Hammas Oy</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="showPage('home')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium transition-colors">Etusivu</button>
+                    <button onclick="showPage('booking')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium transition-colors">Ajanvaraus</button>
+                    <button onclick="showPage('contact')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium transition-colors">Yhteystiedot</button>
+                    <button onclick="showPage('feedback')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium transition-colors">Asiakaspalaute</button>
+                    <button onclick="showPage('about')" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 font-medium transition-colors">Tietoa meistä</button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="showPage('home'); toggleMobileMenu()" class="block px-3 py-2 text-gray-700 hover:text-blue-600 font-medium w-full text-left">Etusivu</button>
+                <button onclick="showPage('booking'); toggleMobileMenu()" class="block px-3 py-2 text-gray-700 hover:text-blue-600 font-medium w-full text-left">Ajanvaraus</button>
+                <button onclick="showPage('contact'); toggleMobileMenu()" class="block px-3 py-2 text-gray-700 hover:text-blue-600 font-medium w-full text-left">Yhteystiedot</button>
+                <button onclick="showPage('feedback'); toggleMobileMenu()" class="block px-3 py-2 text-gray-700 hover:text-blue-600 font-medium w-full text-left">Asiakaspalaute</button>
+                <button onclick="showPage('about'); toggleMobileMenu()" class="block px-3 py-2 text-gray-700 hover:text-blue-600 font-medium w-full text-left">Tietoa meistä</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <!-- Hero Section -->
+        <section class="gradient-bg text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6">Tervetuloa Hammas Oy vastaanotolle</h1>
+                    <p class="text-xl md:text-2xl mb-8 opacity-90">Laadukasta yksityistä hammashoitoa Porissa</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="showPage('booking')" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">Varaa aika</button>
+                        <button onclick="showPage('contact')" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">Ota yhteyttä</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Palvelumme</h2>
+                    <p class="text-lg text-gray-600">Tarjoamme kattavat hammashoitopalvelut</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card-hover bg-gray-50 p-8 rounded-xl text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🦷</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Yleishammaslääkäripalvelut</h3>
+                        <p class="text-gray-600">Tarkastukset, paikkaushoidot ja ehkäisevä hoito</p>
+                    </div>
+                    <div class="card-hover bg-gray-50 p-8 rounded-xl text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">✨</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Esteettinen hammashoito</h3>
+                        <p class="text-gray-600">Hampaiden valkaisu ja kosmeettinen hoito</p>
+                    </div>
+                    <div class="card-hover bg-gray-50 p-8 rounded-xl text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🔧</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Protetiikka</h3>
+                        <p class="text-gray-600">Kruunut, sillat ja proteesit</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Info -->
+        <section class="py-16 bg-blue-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Miksi valita meidät?</h2>
+                        <ul class="space-y-4">
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-sm">✓</span>
+                                </div>
+                                <span class="text-gray-700">Kokenut ja ammattitaitoinen henkilökunta</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-sm">✓</span>
+                                </div>
+                                <span class="text-gray-700">Moderni välineistö ja teknologia</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-sm">✓</span>
+                                </div>
+                                <span class="text-gray-700">Keskellä Poria, helppo saavutettavuus</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-sm">✓</span>
+                                </div>
+                                <span class="text-gray-700">Yksilöllinen hoito ja huolenpito</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold mb-4">Aukioloajat</h3>
+                        <div class="space-y-2 text-gray-600">
+                            <div class="flex justify-between">
+                                <span>Maanantai - Perjantai</span>
+                                <span class="font-medium">9:00 - 17:00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Lauantai - Sunnuntai</span>
+                                <span class="font-medium">Suljettu</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-6 border-t">
+                            <h4 class="font-semibold mb-2">Sijainti</h4>
+                            <p class="text-gray-600">Kauppakeskus Puuvilla<br>2. kerros<br>Pori</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="booking-page" class="page hidden">
+        <section class="py-16 bg-white min-h-screen">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Ajanvaraus</h1>
+                    <p class="text-lg text-gray-600">Varaa aika helposti alla olevalla lomakkeella</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <form id="booking-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Etunimi *</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Sukunimi *</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Puhelinnumero *</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Sähköposti *</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Toivottu päivämäärä *</label>
+                                <input type="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Toivottu aika</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Valitse aika</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Hoidon syy / Lisätiedot</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Kerro lyhyesti hoidon tarpeesta tai muista tärkeistä tiedoista"></textarea>
+                        </div>
+                        
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <p class="text-sm text-yellow-800">
+                                <strong>Huom:</strong> Tämä on demo-lomake. Oikeassa käytössä ajanvaraus lähetetään suoraan hammaslääkärin järjestelmään.
+                            </p>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Lähetä ajanvaraus
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page hidden">
+        <section class="py-16 bg-white min-h-screen">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Yhteystiedot</h1>
+                    <p class="text-lg text-gray-600">Ota yhteyttä - vastaamme mielellämme kysymyksiisi</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div>
+                        <div class="bg-gray-50 rounded-xl p-8 mb-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">Yhteystiedot</h2>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                        <span class="text-blue-600">📍</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-800">Osoite</p>
+                                        <p class="text-gray-600">Kauppakeskus Puuvilla, 2. kerros<br>Pori</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                        <span class="text-blue-600">📞</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-800">Puhelin</p>
+                                        <p class="text-gray-600">02 123 4567</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                        <span class="text-blue-600">✉️</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-800">Sähköposti</p>
+                                        <p class="text-gray-600">info@hammaslaakari-pori.fi</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                        <span class="text-blue-600">🕒</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-800">Aukioloajat</p>
+                                        <p class="text-gray-600">Ma-Pe: 9:00-17:00<br>La-Su: Suljettu</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div>
+                        <div class="bg-white rounded-xl shadow-lg p-8">
+                            <h2 class="text-2xl font-bold text-gray-800 mb-6">Lähetä viesti</h2>
+                            <form id="contact-form" class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nimi *</label>
+                                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Sähköposti *</label>
+                                    <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Puhelinnumero</label>
+                                    <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Aihe</label>
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="">Valitse aihe</option>
+                                        <option value="ajanvaraus">Ajanvaraus</option>
+                                        <option value="kysymys">Yleinen kysymys</option>
+                                        <option value="palaute">Palaute</option>
+                                        <option value="muu">Muu</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Viesti *</label>
+                                    <textarea rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Kirjoita viestisi tähän..."></textarea>
+                                </div>
+                                
+                                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                    <p class="text-sm text-yellow-800">
+                                        <strong>Huom:</strong> Tämä on demo-lomake. Oikeassa käytössä viesti lähetetään suoraan hammaslääkärille.
+                                    </p>
+                                </div>
+                                
+                                <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                                    Lähetä viesti
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Feedback Page -->
+    <div id="feedback-page" class="page hidden">
+        <section class="py-16 bg-white min-h-screen">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Asiakaspalaute</h1>
+                    <p class="text-lg text-gray-600">Palautteesi auttaa meitä kehittämään palveluitamme</p>
+                </div>
+                
+                <!-- Existing Reviews -->
+                <div class="mb-12">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-8">Asiakkaiden kokemuksia</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="flex text-yellow-400 mr-3">
+                                    <span>⭐⭐⭐⭐⭐</span>
+                                </div>
+                                <span class="font-medium text-gray-800">Maria K.</span>
+                            </div>
+                            <p class="text-gray-600">"Erinomainen palvelu ja ammattitaitoinen henkilökunta. Hammashoito oli kivutonta ja tulokset loistavat!"</p>
+                            <p class="text-sm text-gray-500 mt-3">2 viikkoa sitten</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="flex text-yellow-400 mr-3">
+                                    <span>⭐⭐⭐⭐⭐</span>
+                                </div>
+                                <span class="font-medium text-gray-800">Jukka M.</span>
+                            </div>
+                            <p class="text-gray-600">"Sijainti keskustassa on loistava ja ajanvaraus sujui vaivattomasti. Suosittelen lämpimästi!"</p>
+                            <p class="text-sm text-gray-500 mt-3">1 kuukausi sitten</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="flex text-yellow-400 mr-3">
+                                    <span>⭐⭐⭐⭐⭐</span>
+                                </div>
+                                <span class="font-medium text-gray-800">Anna L.</span>
+                            </div>
+                            <p class="text-gray-600">"Hampaiden valkaisu onnistui täydellisesti. Henkilökunta oli ystävällistä ja asiantuntevaa."</p>
+                            <p class="text-sm text-gray-500 mt-3">3 viikkoa sitten</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="flex text-yellow-400 mr-3">
+                                    <span>⭐⭐⭐⭐⭐</span>
+                                </div>
+                                <span class="font-medium text-gray-800">Mikael P.</span>
+                            </div>
+                            <p class="text-gray-600">"Moderni välineistö ja rauhallinen ilmapiiri. Jännitys hävisi heti ensimmäisellä käynnillä."</p>
+                            <p class="text-sm text-gray-500 mt-3">2 kuukautta sitten</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Feedback Form -->
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Jätä palautetta</h2>
+                    <form id="feedback-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nimi</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Voit jättää nimettömänä">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Arvosana *</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Valitse arvosana</option>
+                                    <option value="5">⭐⭐⭐⭐⭐ Erinomainen</option>
+                                    <option value="4">⭐⭐⭐⭐ Hyvä</option>
+                                    <option value="3">⭐⭐⭐ Tyydyttävä</option>
+                                    <option value="2">⭐⭐ Välttävä</option>
+                                    <option value="1">⭐ Huono</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Palautteen aihe</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Valitse aihe</option>
+                                <option value="palvelu">Asiakaspalvelu</option>
+                                <option value="hoito">Hoidon laatu</option>
+                                <option value="tilat">Tilat ja siisteys</option>
+                                <option value="ajanvaraus">Ajanvaraus</option>
+                                <option value="yleinen">Yleinen palaute</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Palautteesi *</label>
+                            <textarea rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Kerro kokemuksestasi..."></textarea>
+                        </div>
+                        
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <p class="text-sm text-yellow-800">
+                                <strong>Huom:</strong> Tämä on demo-lomake. Oikeassa käytössä palaute tallennetaan järjestelmään.
+                            </p>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Lähetä palaute
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page hidden">
+        <section class="py-16 bg-white min-h-screen">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Tietoa meistä</h1>
+                    <p class="text-lg text-gray-600">Ammattitaitoista hammashoitoa Porissa jo vuosia</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Hammashoitomme</h2>
+                        <p class="text-gray-600 mb-4">
+                            Olemme erikoistuneet laadukkaaseen yksityiseen hammashoitoon Porissa. Vastaanotomme sijaitsee keskustan sydämessä Kauppakeskus Puuvillassa, jossa asiakkaamme voivat helposti asioida.
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            Meillä työskentelee kokenut hammaslääkäri, joka on sitoutunut tarjoamaan parhaan mahdollisen hoidon jokaiselle potilaalle. Käytämme modernia teknologiaa ja välineistöä varmistaaksemme hoidon laadun ja potilaan mukavuuden.
+                        </p>
+                        <p class="text-gray-600">
+                            Palvelemme arkisin klo 9-17, ja pyrimme järjestämään ajan mahdollisimman nopeasti asiakkaidemme tarpeisiin.
+                        </p>
+                    </div>
+                    <div class="bg-blue-50 rounded-xl p-8">
+                        <h3 class="text-xl font-semibold mb-4">Erikoisalueet</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                                <span class="text-gray-700">Yleishammaslääkäripalvelut</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                                <span class="text-gray-700">Ehkäisevä hammashoito</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                                <span class="text-gray-700">Esteettinen hammashoito</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                                <span class="text-gray-700">Protetiikka</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                                <span class="text-gray-700">Hampaiden valkaisu</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-xl p-8">
+                    <div class="grid md:grid-cols-3 gap-8 text-center">
+                        <div>
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🏥</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Moderni vastaanotto</h3>
+                            <p class="text-gray-600">Uudet laitteet ja mukavat tilat keskellä Poria</p>
+                        </div>
+                        <div>
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">👨‍⚕️</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Kokenut lääkäri</h3>
+                            <p class="text-gray-600">Vuosien kokemus ja jatkuva kouluttautuminen</p>
+                        </div>
+                        <div>
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">❤️</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Yksilöllinen hoito</h3>
+                            <p class="text-gray-600">Jokainen potilas on meille tärkeä</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-2">
+                            <span class="text-white font-bold">🦷</span>
+                        </div>
+                        <span class="text-lg font-bold">Hammaslääkäri Pori</span>
+                    </div>
+                    <p class="text-gray-300">Laadukasta yksityistä hammashoitoa Porissa</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Yhteystiedot</h3>
+                    <div class="space-y-2 text-gray-300">
+                        <p>Kauppakeskus Puuvilla, 2. krs</p>
+                        <p>Pori</p>
+                        <p>Puh: 02 123 4567</p>
+                        <p>info@hammaslaakari-pori.fi</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Aukioloajat</h3>
+                    <div class="space-y-2 text-gray-300">
+                        <p>Maanantai - Perjantai</p>
+                        <p class="font-medium">9:00 - 17:00</p>
+                        <p>Lauantai - Sunnuntai</p>
+                        <p class="font-medium">Suljettu</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2025 Hammas Oy. Kaikki oikeudet pidätetään.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.add('hidden'));
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+            
+            // Update navigation active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('text-blue-600', 'font-bold'));
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Form submissions
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Kiitos ajanvarauksesta! Otamme sinuun yhteyttä pian vahvistaaksemme ajan.');
+            this.reset();
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Kiitos viestistäsi! Vastaamme sinulle mahdollisimman pian.');
+            this.reset();
+        });
+
+        document.getElementById('feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Kiitos palautteestasi! Se auttaa meitä kehittämään palveluitamme.');
+            this.reset();
+        });
+
+        // Set minimum date for booking to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.querySelector('input[type="date"]');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.setAttribute('min', today);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'977329df36718d6f',t:'MTc1NjU0NTExNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
